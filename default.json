@@ -74,6 +74,13 @@
       "groupName": "docker images",
       "groupSlug": "docker",
       "automerge": false
+    },
+    {
+      "description": "Bun is pinned twice: package.json#packageManager (which setup-bun reads in CI) and the oven/bun image the Dockerfiles copy the binary from. One reviewed PR moves both so local, CI and image builds use the same Bun; reviewed because the image bump changes deployed builds",
+      "matchDepNames": ["bun", "oven/bun"],
+      "groupName": "bun",
+      "groupSlug": "bun",
+      "automerge": false
     }
   ]
 }
