@@ -74,6 +74,13 @@
       "groupName": "docker images",
       "groupSlug": "docker",
       "automerge": false
+    },
+    {
+      "description": "Bun is pinned in package.json#packageManager (CI reads it where setup-bun uses bun-version-file) and in the oven/bun image some Dockerfiles copy the binary from. Grouping puts both bumps in one reviewed PR instead of splitting them between the automerged and docker groups; the two come from different datasources, so check they landed on the same version before merging",
+      "matchDepNames": ["bun", "oven/bun"],
+      "groupName": "bun",
+      "groupSlug": "bun",
+      "automerge": false
     }
   ]
 }
