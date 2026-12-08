@@ -38,6 +38,14 @@
       "automerge": true
     },
     {
+      "description": "TypeScript minors can break (it doesn't follow semver: 7.1 changed DOM types), so they get their own PR that waits for review. The group has to change too: Renovate automerges a branch only if every upgrade in it allows automerge, so a TypeScript minor left in the stable group would hold the whole weekly PR. Patches stay in the stable group. Repos specify typescript with a tilde range so lockfile maintenance can't cross a minor",
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "typescript",
+      "groupSlug": "typescript",
+      "automerge": false
+    },
+    {
       "description": "Pre-1.0 minor/patch updates can break (semver allows it), so they get their own PR that waits for review",
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "/^[\\^~>=<v ]*0(\\.|$)/",
